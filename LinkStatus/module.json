@@ -1,0 +1,11 @@
+{
+    "id": "{113C9E8C-A269-4296-8924-B9F806A00D07}",
+    "name": "LinkStatus",
+    "type": 3,
+    "vendor": "Malle80",
+    "aliases": ["LinkStatus – Gerätegruppe"],
+    "parentRequirements": [],
+    "childRequirements": [],
+    "implemented": [],
+    "prefix": "LSTATUS"
+}
