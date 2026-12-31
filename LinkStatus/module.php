@@ -28,7 +28,7 @@ class LinkStatus extends IPSModule
 
         foreach ($this->GetReferenceList() as $id) {
             $this->UnregisterMessage($id, VM_UPDATE);
-            $this->UnregisterMessage($id, OM_DELETE);
+            $this->UnregisterMessage($id, VM_DELETE);
             $this->UnregisterReference($id);
         }
         $this->calculate(true);
@@ -36,8 +36,8 @@ class LinkStatus extends IPSModule
 
     public function MessageSink($TimeStamp, $SenderID, $Message, $Data)
     {
-        if ($Message == OM_DELETE || ($Message == VM_UPDATE && ($Data[1] ?? true))) {
-            $this->calculate(false, $Message == OM_DELETE ? $SenderID : 0);
+        if ($Message == VM_DELETE || ($Message == VM_UPDATE && ($Data[1] ?? true))) {
+            $this->calculate(false, $Message == VM_DELETE ? $SenderID : 0);
         }
     }
 
@@ -70,7 +70,7 @@ class LinkStatus extends IPSModule
                 if ($subscribe) {
                     $this->RegisterReference($id);
                     $this->RegisterMessage($id, VM_UPDATE);
-                    $this->RegisterMessage($id, OM_DELETE);
+                    $this->RegisterMessage($id, VM_DELETE);
                 }
                 if ($key === 'Status') {
                     $totals[$key] = $totals[$key] || GetValue($id);
