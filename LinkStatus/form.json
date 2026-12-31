@@ -1,0 +1,21 @@
+{
+    "elements": [
+        {"type":"CheckBox","name":"UsePower","caption":"Gesamtleistung in Watt berechnen"},
+        {"type":"CheckBox","name":"UseEnergy","caption":"Gesamtenergie in kWh berechnen"},
+        {"type":"Label","caption":"Pro Gerät einen booleschen Status auswählen. Nur für aktivierte Summen sind Messwerte erforderlich."},
+        {
+            "type":"List","name":"Devices","caption":"Geräte","rowCount":6,"add":true,"delete":true,
+            "columns":[
+                {"name":"Name","caption":"Gerät","width":"25%","add":"","edit":{"type":"ValidationTextBox"}},
+                {"name":"Status","caption":"Status","width":"25%","add":0,"edit":{"type":"SelectVariable"}},
+                {"name":"Power","caption":"Leistung (W)","width":"25%","add":0,"edit":{"type":"SelectVariable"}},
+                {"name":"Energy","caption":"Energie (kWh)","width":"25%","add":0,"edit":{"type":"SelectVariable"}}
+            ]
+        }
+    ],
+    "status":[
+        {"code":104,"icon":"inactive","caption":"Keine Geräte eingerichtet"},
+        {"code":102,"icon":"active","caption":"Gerätegruppe aktiv"},
+        {"code":201,"icon":"error","caption":"Quelle fehlt, ist doppelt oder hat einen falschen Typ. Nur gültige, eindeutige Werte werden berücksichtigt."}
+    ]
+}
